@@ -210,3 +210,13 @@ a{color:inherit}
   .rise,.wk,.cell{opacity:1;transform:none;transition:none}
   html{scroll-behavior:auto}
 }
+
+/* the opening photograph */
+.intro-shot{margin:28px 0 0;padding:0}
+.intro-shot img{display:block;width:100%;height:clamp(200px,34vw,360px);object-fit:cover;object-position:52% 46%;
+  border:1px solid var(--rule);background:var(--cellbg)}
+.intro-shot figcaption{display:flex;gap:14px;align-items:baseline;margin-top:9px;
+  font:400 11px var(--mono);letter-spacing:.05em;color:var(--dim)}
+.intro-shot figcaption span{color:var(--acc);letter-spacing:.1em;text-transform:uppercase;flex:none}
+:root[data-theme="dark"] .intro-shot img{filter:brightness(.9)}
+@media(max-width:680px){.intro-shot{margin-top:22px}.intro-shot figcaption{font-size:10px;gap:10px}}

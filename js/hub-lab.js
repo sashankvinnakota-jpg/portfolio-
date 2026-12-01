@@ -360,7 +360,7 @@
     let xr = 0, xrTarget = 0;
     const ext = () => xr < 0.5, intr = () => xr >= 0.5;
     S.callouts(stage, studio, [
-      { text: '2.4" TFT 320×240', pos: V3(5.5, 10.4, 0.95), obj: scr, side: 1, len: 56, dy: -26, visible: ext },
+      { text: '2.4" TFT 320×240', pos: V3(5.5, 10.4, 0.95), obj: scr, side: 1, len: 18, dy: -30, visible: ext },
       { text: 'Five-way pad', pos: V3(-9.5, DECK + 0.7, 2.8), side: -1, len: 46, dy: 30, visible: ext },
       { text: 'Media key', pos: V3(8.6, DECK + 0.7, 2.4), side: 1, len: 50, dy: -34, visible: ext },
       { text: 'Mic port', pos: V3(-3.6, DECK, 4.4), side: -1, len: 110, dy: 0, visible: ext },
