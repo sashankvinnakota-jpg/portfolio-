@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sashankvinnakota-jpg.github.io/portfolio-/">
 <meta property="og:title" content="Sashank Vinnakota · Embedded systems">
-<meta property="og:description" content="Photographs from the bench, and five embedded projects you can open and try in the browser.">
+<meta property="og:description" content="Engineering notebook: five embedded projects you can open and try in the browser.">
 <meta property="og:image" content="https://sashankvinnakota-jpg.github.io/portfolio-/img/full/testboard-green-led.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,7 +18,7 @@
 <script>(function(){try{var t=localStorage.getItem('sv-theme');
 if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
 document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
-<meta name="theme-color" content="#f4f2ed" id="tc">
+<meta name="theme-color" content="#f5f3ed" id="tc">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="theme.css">
 </head>
@@ -26,88 +26,66 @@ document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 
 <div id="home">
 
-  <header class="top">
-    <a class="mark" href="#" id="brand"><span>SV</span>Sashank Vinnakota</a>
+  <header class="top" id="top">
+    <a class="mark" href="#" id="brand"><span>SV</span><em>Engineering notebook</em></a>
     <nav>
-      <a href="#about" data-to="about">About</a>
       <a href="#work" data-to="work">Work</a>
+      <a href="#experience" data-to="experience">Experience</a>
       <a href="#bench" data-to="bench">Bench</a>
-      <a href="https://github.com/sashankvinnakota-jpg" target="_blank" rel="noopener">GitHub&nbsp;↗</a>
       <button class="tog" id="tog" type="button" aria-label="Switch between light and dark" title="Light / dark"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.2v2.4M12 19.4v2.4M2.2 12h2.4M19.4 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2z"/></svg></button>
     </nav>
   </header>
 
-  <section class="shot">
-    <img class="shot-img" src="img/full/testboard-green-led.jpg" alt="Hands holding oscilloscope probes on a power board, its good-voltage LED lit green" fetchpriority="high">
-    <div class="shot-text">
-      <div class="kicker">Electrical engineering · Embedded systems</div>
-      <h1>Sashank<br>Vinnakota</h1>
-      <p>I write code and watch it move real hardware. These are projects I've worked on, rebuilt as simulations you can open and try, and photographs from the bench where the actual work happened.</p>
-      <a class="cta" href="#about" data-to="about">Read on <b>↓</b></a>
-    </div>
-    <div class="shot-note">Probing the regulator input · rails good</div>
-  </section>
+  <main class="nb">
 
-  <section class="titleband" id="about">
-    <img src="img/full/theremin-hand-play.jpg" alt="Hand near a copper theremin antenna while a frequency counter reads behind it" loading="lazy" style="object-position:55% 45%">
-    <div class="titleband-text">
-      <div class="kicker">Who I am</div>
-      <h2>About</h2>
-      <p>Building things that actually work, and chasing the problems I don&rsquo;t know how to solve yet.</p>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="about-grid">
-      <div class="about-text rise">
+    <section class="intro">
+      <div class="intro-meta"><span>Electrical engineering</span><span>University of Wisconsin–Madison</span></div>
+      <h1>Sashank Vinnakota</h1>
+      <div class="prose intro-text">
         <p>I'm an electrical engineering student who finds the most satisfaction in building things that actually work. There's something about writing a piece of code, connecting it to hardware, and seeing something physical respond that never gets old.</p>
         <p>What draws me to engineering is the process of figuring things out. I enjoy problems that push me beyond what I already know, whether that means learning a new technology, debugging something that refuses to work, or approaching a problem from a completely different direction. I don't need to know how to do something before I start. I am curious enough to figure it out.</p>
         <p>My projects span embedded systems, biomedical devices, signal processing, computer vision, and PCB design. They're different fields, but they're all driven by the same thing: the curiosity to understand how something works, and the determination to build it myself.</p>
+        <p>This site is a notebook of the things I've built, rebuilt as simulations you can open and try, along with what I learned building them.</p>
       </div>
-      <div class="about-side rise">
-        <dl>
-          <dt>Hardware</dt><dd>Altium Designer · PCB layout · sensor interfaces · board bring-up</dd>
-          <dt>Firmware</dt><dd>C / C++ · STM32 · ESP32 · FreeRTOS · register-level drivers · Verilog / VHDL</dd>
-          <dt>Tools</dt><dd>Python · OpenCV · Git · Linux · oscilloscope · logic analyzer · power analyzer</dd>
-          <dt>Email</dt><dd><a href="mailto:sashankvinnakota@gmail.com">sashankvinnakota@gmail.com</a></dd>
-          <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/sashank-vinnakota" target="_blank" rel="noopener">sashank-vinnakota</a></dd>
-          <dt>Code</dt><dd><a href="https://github.com/sashankvinnakota-jpg" target="_blank" rel="noopener">sashankvinnakota-jpg</a></dd>
-        </dl>
-      </div>
-    </div>
-  </section>
+      <ul class="links" id="links"></ul>
+    </section>
 
-  <section class="titleband" id="work">
-    <img src="img/full/probing-testboard.jpg" alt="A hand holding an oscilloscope probe against a pad on a black test board" loading="lazy" style="object-position:50% 55%">
-    <div class="titleband-text">
-      <div class="kicker">Selected work</div>
-      <h2>Five projects</h2>
-      <p>Each one opens into a working model in the browser. The firmware logic inside most of them is ported from the code I wrote.</p>
-    </div>
-  </section>
+    <section class="sec" id="work">
+      <header class="sec-h"><span class="sec-n">01</span><h2>Selected work</h2><span class="sec-note">Each opens into a working model in the browser</span></header>
+      <div class="wk-list" id="work-list"></div>
+    </section>
 
-  <section class="band alt">
-    <div class="rows" id="work-list"></div>
-  </section>
+    <section class="sec" id="experience">
+      <header class="sec-h"><span class="sec-n">02</span><h2>Experience</h2></header>
+      <ol class="tl" id="exp-list"></ol>
+    </section>
 
-  <section class="titleband" id="bench">
-    <img src="img/full/scope-fft-lab.jpg" alt="An oscilloscope on a lab bench showing a waveform and its FFT" loading="lazy" style="object-position:50% 48%">
-    <div class="titleband-text">
-      <div class="kicker">Photographs</div>
-      <h2>From the bench</h2>
-    </div>
-  </section>
+    <section class="sec" id="education">
+      <header class="sec-h"><span class="sec-n">03</span><h2>Education</h2></header>
+      <ol class="tl" id="edu-list"></ol>
+    </section>
 
-  <section class="band">
-    <div class="sheet" id="sheet"></div>
-  </section>
+    <section class="sec" id="stack">
+      <header class="sec-h"><span class="sec-n">04</span><h2>Technical stack</h2></header>
+      <dl class="stack" id="stack-list"></dl>
+    </section>
 
+    <section class="sec wide" id="bench">
+      <header class="sec-h"><span class="sec-n">05</span><h2>From the bench</h2><span class="sec-note">Photographs from the lab · click to enlarge</span></header>
+      <div class="sheet" id="sheet"></div>
+    </section>
 
+    <section class="sec" id="contact">
+      <header class="sec-h"><span class="sec-n">06</span><h2>Contact</h2></header>
+      <dl class="stack" id="contact-list"></dl>
+    </section>
+
+  </main>
 
   <footer class="foot">
     <span>Sashank Vinnakota</span>
     <span>Electrical engineering · University of Wisconsin–Madison</span>
-    <span>November 2026</span>
+    <span id="foot-date">December 2026</span>
   </footer>
 
   <div class="lb" id="lb" aria-hidden="true">
@@ -122,21 +100,31 @@ document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 
 <div class="paper" id="lab-wrap"><div class="content">
   <header class="top solid">
-    <a class="mark" href="#" id="nav-home"><span>SV</span>Sashank Vinnakota</a>
+    <a class="mark" href="#" id="nav-home"><span>SV</span><em>Engineering notebook</em></a>
     <nav>
-      <a href="#about" data-to="about">About</a>
       <a href="#work" data-to="work">Work</a>
+      <a href="#experience" data-to="experience">Experience</a>
       <a href="#bench" data-to="bench">Bench</a>
-      <a href="https://github.com/sashankvinnakota-jpg" target="_blank" rel="noopener">GitHub&nbsp;↗</a>
       <button class="tog" id="tog2" type="button" aria-label="Switch between light and dark" title="Light / dark"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.2v2.4M12 19.4v2.4M2.2 12h2.4M19.4 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 1 1 9.8 4a6.6 6.6 0 0 0 10.2 10.2z"/></svg></button>
     </nav>
   </header>
-  <main id="lab">
-    <div class="crumbs"><button class="back-link" id="lab-back">←&nbsp;&nbsp;ALL PROJECTS</button><a id="lab-src" class="src" target="_blank" rel="noopener">SOURCE ON GITHUB ↗</a></div>
-    <div class="lab-heading"><div><div class="eyebrow"><i class="dash"></i><span id="lab-eyebrow"></span></div><h1 id="lab-name"></h1><span id="lab-status"></span><p id="lab-desc"></p></div></div>
-    <div id="lab-root"></div>
+  <main id="lab" class="doc">
+    <div class="crumbs"><button class="back-link" id="lab-back">←&nbsp;&nbsp;All projects</button><span class="crumb-n" id="lab-crumb"></span></div>
+    <header class="doc-head">
+      <div class="doc-kicker" id="lab-eyebrow"></div>
+      <h1 id="lab-name"></h1>
+      <p id="lab-desc"></p>
+      <div class="doc-actions"><a class="btn-ink" href="#fig-1" id="lab-launch">Launch simulation ↓</a><a class="btn-line" id="lab-src" target="_blank" rel="noopener">Source code ↗</a><span id="lab-status"></span></div>
+      <dl class="spec" id="lab-spec"></dl>
+    </header>
+    <nav class="toc" id="lab-toc" aria-label="On this page"></nav>
+    <figure class="fig" id="fig-1">
+      <figcaption><span>Fig. 1</span>Interactive model · drag to orbit, scroll to zoom</figcaption>
+      <div id="lab-root"></div>
+      <div class="notice" id="lab-notice"></div>
+    </figure>
     <section class="writeup" id="lab-story"></section>
-    <div class="notice" id="lab-notice"></div>
+    <nav class="pager" id="lab-pager"></nav>
   </main>
 </div></div>
 
@@ -151,6 +139,7 @@ document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <script src="js/lab-wearable.js"></script>
 <script src="js/lab-camera.js"></script>
 <script src="js/lab-cipher.js"></script>
+<script src="js/data.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

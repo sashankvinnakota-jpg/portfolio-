@@ -16,8 +16,9 @@ so link previews show the photo.
 | Path | What it is |
 |---|---|
 | `index.html` | The whole site: homepage plus the project view |
-| `theme.css` | Homepage theme — hero, photo title bands, project rows, contact sheet |
-| `style.css` | Project pages — the drafting-sheet layout and all lab internals |
+| `theme.css` | Notebook theme — palette, homepage sections, and the project-page documentation layout |
+| `style.css` | Lab internals (panels, tables, sliders) used inside the simulations |
+| `js/data.js` | Homepage text: links, experience, education, technical stack |
 | `js/main.js` | Project list, write-ups, photo captions, lightbox, routing |
 | `js/studio.js`, `js/common.js` | Shared three.js rendering helpers |
 | `js/hub-*.js`, `js/lab-*.js`, `js/pace-dsp.js` | The five project simulations |

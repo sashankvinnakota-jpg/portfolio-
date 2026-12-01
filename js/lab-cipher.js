@@ -73,13 +73,13 @@
       { text: 'TX wire', pos: V3(0, 1.6, 6.2), side: 1, len: 70, dy: 40 },
       { text: 'RX wire', pos: V3(0, 0.45, 0.7), side: -1, len: 40, dy: 70 },
     ]);
-    const photon = new THREE.Mesh(new THREE.SphereGeometry(0.28, 16, 12), new THREE.MeshBasicMaterial({ color: 0xc4432a })); photon.visible = false; st.scene.add(photon);
+    const photon = new THREE.Mesh(new THREE.SphereGeometry(0.28, 16, 12), new THREE.MeshBasicMaterial({ color: 0x9c5038 })); photon.visible = false; st.scene.add(photon);
     const glow = new THREE.PointLight(0xffffff, 0, 8); st.scene.add(glow);
     let flight = null;
     st.onTick((dt) => {
       if (!flight) return; flight.t += dt / 0.45; const t = Math.min(1, flight.t);
       const c = flight.from === 'A' ? curveTx : curveRx, p = c.getPoint(flight.from === 'A' ? t : 1 - t);
-      photon.position.copy(p); glow.position.copy(p); glow.intensity = 1.5; photon.visible = true; photon.material.color.set(flight.bad ? 0x000000 : 0xc4432a);
+      photon.position.copy(p); glow.position.copy(p); glow.intensity = 1.5; photon.visible = true; photon.material.color.set(flight.bad ? 0x000000 : 0x9c5038);
       if (t >= 1) { flight = null; photon.visible = false; glow.intensity = 0; }
     });
 
