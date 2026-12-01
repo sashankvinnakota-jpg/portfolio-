@@ -45,7 +45,7 @@
     const S = g.Studio, MT = S.MAT;
     const st = makeStage($('#pc-stage'), { cam: [-4, 17, 21], target: [0, 0.5, 2.2], fov: 32, minDist: 10 });
     const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
-    const mat = S.rbox(26, 0.5, 16, 0.8, 0.15, S.P(0xd9d5c8, { roughness: 0.95, envMapIntensity: 0.4 }), 'xz'); mat.position.set(0, 0.25, 2.5); st.scene.add(mat);
+    const mat = S.rbox(26, 0.5, 16, 0.8, 0.15, S.P(PAL.dark ? 0x23252a : 0xd9d5c8, { roughness: 0.95, envMapIntensity: 0.4 }), 'xz'); mat.position.set(0, 0.25, 2.5); st.scene.add(mat);
     const pico = new THREE.Group(); pico.position.y = 0.55; st.scene.add(pico);
     const addp = (m, x, y, z, p = pico) => { m.position.set(x, y, z); p.add(m); return m; };
     const bx = (w, h, d, m, x, y, z, p = pico) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.castShadow = true; return addp(o, x, y, z, p); };
@@ -100,10 +100,10 @@
       if (r.detected) { det.paceHigh = true; }
     }
     const cv = $('#pc-scope'), cx = cv.getContext('2d');
-    const rows = [['ADC in  (÷4095)', 'x', '#16181c'], ['high-pass out', 'hp', '#3a4a7a'], ['MWI · threshold · SPKI', 'mwi', '#16181c'], ['GP3 detect  vs  true spike', 'pace', '#c4432a']];
+    const rows = [['ADC in  (÷4095)', 'x', PAL.ink], ['high-pass out', 'hp', PAL.trace], ['MWI · threshold · SPKI', 'mwi', PAL.ink], ['GP3 detect  vs  true spike', 'pace', PAL.acc]];
     let raf, last = performance.now(), tick = 0;
     function draw() {
-      const d = fitCanvas(cv), W = cv.width, H = cv.height; cx.setTransform(1, 0, 0, 1, 0, 0); cx.fillStyle = '#f8f7f3'; cx.fillRect(0, 0, W, H);
+      const d = fitCanvas(cv), W = cv.width, H = cv.height; cx.setTransform(1, 0, 0, 1, 0, 0); cx.fillStyle = PAL.paper; cx.fillRect(0, 0, W, H);
       const rh = H / rows.length, pad = 18 * d;
       cx.font = `${11 * d}px "IBM Plex Mono", monospace`;
       rows.forEach((r, k) => {
@@ -118,9 +118,9 @@
         for (let i = 0; i < N; i++) { const v = arr[(head + i) % N], x = (i / (N - 1)) * W; i ? cx.lineTo(x, map(v)) : cx.moveTo(x, map(v)); }
         cx.stroke();
         if (r[1] === 'mwi') {                                                      // threshold + spki
-          cx.strokeStyle = '#c4432a'; cx.lineWidth = 1.2 * d; cx.beginPath();
+          cx.strokeStyle = PAL.acc; cx.lineWidth = 1.2 * d; cx.beginPath();
           for (let i = 0; i < N; i++) { const v = buf.thr[(head + i) % N], x = (i / (N - 1)) * W; i ? cx.lineTo(x, map(v)) : cx.moveTo(x, map(v)); } cx.stroke();
-          cx.fillStyle = '#c4432a'; cx.fillText('threshold', W - 78 * d, y0 + 14 * d);
+          cx.fillStyle = PAL.acc; cx.fillText('threshold', W - 78 * d, y0 + 14 * d);
           if (!det.initDone) { cx.fillStyle = '#8a5a00'; cx.fillText(`init ${det.initCount}/400`, W - 150 * d, y0 + 30 * d); }
         }
         if (r[1] === 'pace') {                                                     // true spikes as ticks

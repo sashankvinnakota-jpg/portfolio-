@@ -126,8 +126,8 @@
       lines.forEach((l, i) => c.fillText(l, 4, 4 + i * 20)); oled.tex.needsUpdate = true;
     }
     function draw() {
-      const d = fitCanvas(sc), W = sc.width, H = sc.height; cx.setTransform(1, 0, 0, 1, 0, 0); cx.fillStyle = '#f8f7f3'; cx.fillRect(0, 0, W, H);
-      const rows = [['MPU-6050 accel (g)  ·  x  y  z', [['ax', '#c4432a'], ['ay', '#2f7d4f'], ['az', '#16181c']], -2, 2], ['MAX30102 IR (raw counts)', [['ir', '#8a5a00']], 40000, 62000], ['Pulse Sensor Amped (ADC, GPIO 34)', [['pl', '#5b3fa0']], 1000, 3200]], rh = H / rows.length;
+      const d = fitCanvas(sc), W = sc.width, H = sc.height; cx.setTransform(1, 0, 0, 1, 0, 0); cx.fillStyle = PAL.paper; cx.fillRect(0, 0, W, H);
+      const rows = [['MPU-6050 accel (g)  ·  x  y  z', [['ax', PAL.acc], ['ay', '#2f7d4f'], ['az', PAL.ink]], -2, 2], ['MAX30102 IR (raw counts)', [['ir', '#8a5a00']], 40000, 62000], ['Pulse Sensor Amped (ADC, GPIO 34)', [['pl', '#5b3fa0']], 1000, 3200]], rh = H / rows.length;
       cx.font = `${11 * d}px "IBM Plex Mono", monospace`;
       rows.forEach((r, k) => {
         const y0 = k * rh, y1 = y0 + rh; cx.strokeStyle = 'rgba(22,24,28,.14)'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(0, y1); cx.lineTo(W, y1); cx.stroke();

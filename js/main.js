@@ -152,6 +152,32 @@
     document.querySelectorAll('.row, .cell, .rise').forEach((n) => io.observe(n));
   } else document.querySelectorAll('.row, .cell, .rise').forEach((n) => n.classList.add('seen'));
 
+  // ---- light / dark ---------------------------------------------------------------------
+  const KEY = 'sv-theme';
+  function setTheme(t, remount) {
+    document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem(KEY, t); } catch (e) {}
+    const tc = document.getElementById('tc');
+    if (tc) tc.setAttribute('content', t === 'dark' ? '#131417' : '#f4f2ed');
+    if (window.refreshPAL) window.refreshPAL();
+    if (remount && current) { const id = current; const sy = scrollY; closeLab(true); current = null; openLab(id); scrollY = sy; }
+  }
+  function toggleTheme() {
+    setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+  }
+  ['tog', 'tog2'].forEach((id) => { const b = document.getElementById(id); if (b) b.onclick = toggleTheme; });
+  // follow the system only while the visitor has not chosen for themselves
+  try {
+    if (!localStorage.getItem(KEY) && window.matchMedia) {
+      matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+        document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+        if (window.refreshPAL) window.refreshPAL();
+        if (current) { const id = current; closeLab(true); current = null; openLab(id); }
+      });
+    }
+  } catch (e) {}
+  if (window.refreshPAL) window.refreshPAL();
+
   // ---- labs ----------------------------------------------------------------------------
   const body = document.body;
   let cleanup = null, current = null, scrollY = 0;
