@@ -4,7 +4,7 @@
     const cs = getComputedStyle(document.documentElement);
     const v = (n, f) => (cs.getPropertyValue(n) || '').trim() || f;
     return { paper: v('--paper', '#f4f2ed'), ink: v('--ink', '#16181c'),
-             mute: v('--mute', '#5e6168'), acc: v('--acc', '#c4432a'), trace: v('--trace', '#3a4a7a'),
+             mute: v('--mute', '#5e6168'), acc: v('--acc', '#9c5038'), trace: v('--trace', '#3a4a7a'),
              dark: document.documentElement.getAttribute('data-theme') === 'dark' };
   };
   g.PAL = read();

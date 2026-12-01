@@ -63,7 +63,7 @@
     const dome = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.9, 28), ledMat); dome.position.y = 0.65; ledG.add(dome);
     const top = new THREE.Mesh(new THREE.SphereGeometry(0.5, 24, 12, 0, 6.3, 0, 1.57), ledMat); top.position.y = 1.1; ledG.add(top);
     bx(1.2, 0.12, 1.2, ledMat, 0, 0.2, 0, ledG); bx(0.08, 1.2, 0.08, MT.aluLight(), -0.2, -0.1, 0, ledG); bx(0.08, 1.0, 0.08, MT.aluLight(), 0.2, -0.05, 0, ledG);
-    const wr = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V3(-7.05 + 0.74 * 3 - 0.2, 0.9, 2.95), V3(-1, 2.6, 6), V3(8.2, 0.9, 8.4)]), 24, 0.07, 6), S.P(0xc4432a, { roughness: 0.5 })); wr.castShadow = true; st.scene.add(wr);
+    const wr = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V3(-7.05 + 0.74 * 3 - 0.2, 0.9, 2.95), V3(-1, 2.6, 6), V3(8.2, 0.9, 8.4)]), 24, 0.07, 6), S.P(0x9c5038, { roughness: 0.5 })); wr.castShadow = true; st.scene.add(wr);
     let ledE = 0; st.onTick((dt) => { ledE = Math.max(0, ledE - dt * 6); ledMat.emissiveIntensity = 0.05 + ledE * 2.4; });
     S.callouts($('#pc-stage'), st, [
       { text: 'RP2040 · 133 MHz', pos: V3(0.5, 1.2, 0.1), side: 1, len: 90, dy: -52 },

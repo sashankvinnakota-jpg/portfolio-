@@ -25,6 +25,8 @@
       badge: 'Packet framing, commands, payloads and checksum are the real ones. The handshake order is simplified and board B is a browser AI.' },
   ];
   const $ = (s) => document.querySelector(s);
+  const FIELD = { hub: 'Embedded systems', wearable: 'Biomedical · embedded', pace: 'Biomedical signal processing',
+    camera: 'Computer vision', cipher: 'Real-time systems' };
   const shorten = { hub: 'Desk display that pairs with a laptop over BLE with bonded, encrypted reconnection: buttons, alarm, media, stocks and a Claude assistant.',
     wearable: 'ESP32 wearable with an IMU, PPG sensor and OLED. Register-level drivers and FreeRTOS tasks share one I²C bus.',
     pace: 'Real-time pacemaker spike detector on a Raspberry Pi Pico at 200 Hz: 97% sensitivity and 99% precision across five MIT-BIH records.',
@@ -38,30 +40,30 @@
 
   const STORY = {
     hub: [
-      "This started as one narrow goal: run a script on my laptop, have it connect to an ESP32, and get bytes moving both ways without corruption. No auto-discovery, no reconnection, none of the rest. Everything else on the hub grew out of that link once it was solid.",
-      "The decision I'm happiest with was separating the application protocol from the transport before there was a second transport to be separate from. Application logic sits on a framing layer, and the framing layer sits on BLE. When I added the audio path later, it bolted straight on without touching the framer.",
-      "I also spent a day writing down why my first instincts were wrong, before writing any code. I had assumed the ESP32 would scan for the laptop, that I could identify the laptop by its MAC address, and that I'd need RSSI filtering to judge proximity. All three were wrong: the laptop has to do the scanning, Windows hands out a rotating random address, and BLE range is already the proximity filter — if it's connected, it's near. That day on paper saved me several evenings of dead ends.",
-      "Pairing ended up being a physical button and BLE bonding rather than the key-exchange scheme I'd first sketched. Simpler, and the button makes the trust decision obvious to whoever is using it. I later ported the whole thing to a plain ESP32-WROOM-32, which has no PSRAM, so the wake word became a push-to-talk button and the voice clips got shorter."
+      ["Where it started", "This started as one narrow goal: run a script on my laptop, have it connect to an ESP32, and get bytes moving both ways without corruption. No auto-discovery, no reconnection, none of the rest. Everything else on the hub grew out of that link once it was solid."],
+      ["Layering the protocol", "The decision I'm happiest with was separating the application protocol from the transport before there was a second transport to be separate from. Application logic sits on a framing layer, and the framing layer sits on BLE. When I added the audio path later, it bolted straight on without touching the framer."],
+      ["Getting the assumptions right", "I also spent a day writing down why my first instincts were wrong, before writing any code. I had assumed the ESP32 would scan for the laptop, that I could identify the laptop by its MAC address, and that I'd need RSSI filtering to judge proximity. All three were wrong: the laptop has to do the scanning, Windows hands out a rotating random address, and BLE range is already the proximity filter — if it's connected, it's near. That day on paper saved me several evenings of dead ends."],
+      ["Pairing, and the port to WROOM-32", "Pairing ended up being a physical button and BLE bonding rather than the key-exchange scheme I'd first sketched. Simpler, and the button makes the trust decision obvious to whoever is using it. I later ported the whole thing to a plain ESP32-WROOM-32, which has no PSRAM, so the wake word became a push-to-talk button and the voice clips got shorter."]
     ],
     wearable: [
-      "A wrist-worn monitor built around an ESP32: an MPU-6050 for motion, a MAX30102 for heart rate and SpO2, an analog pulse sensor as a second reference, and a small OLED for status. All three I2C devices share one bus.",
-      "I want to be straight about where this one is: it's at hardware bring-up. The drivers, the FreeRTOS task scaffolding and the app state machine are working, but the algorithms that turn those signals into a heart rate, an SpO2 figure or a detected fall are not written yet. I'd rather say that than show numbers I haven't earned.",
-      "The most useful thing I've learned so far came from a part refusing to identify itself. The MPU-6050 on my board answers WHO_AM_I with 0x70 instead of the value the datasheet led me to expect, so my driver rejected a chip that was working fine. The breakout also ships with its own 4.7 kΩ pull-ups, which is easy to miss and easy to make worse by adding more."
+      ["The device", "A wrist-worn monitor built around an ESP32: an MPU-6050 for motion, a MAX30102 for heart rate and SpO2, an analog pulse sensor as a second reference, and a small OLED for status. All three I2C devices share one bus."],
+      ["Where it stands", "I want to be straight about where this one is: it's at hardware bring-up. The drivers, the FreeRTOS task scaffolding and the app state machine are working, but the algorithms that turn those signals into a heart rate, an SpO2 figure or a detected fall are not written yet. I'd rather say that than show numbers I haven't earned."],
+      ["What bring-up taught me", "The most useful thing I've learned so far came from a part refusing to identify itself. The MPU-6050 on my board answers WHO_AM_I with 0x70 instead of the value the datasheet led me to expect, so my driver rejected a chip that was working fine. The breakout also ships with its own 4.7 kΩ pull-ups, which is easy to miss and easy to make worse by adding more."]
     ],
     pace: [
-      "A pacemaker leaves a very fast, very narrow spike in an ECG. This runs on a Raspberry Pi Pico and tries to catch every one of them in real time, at 200 Hz, without firing on the heartbeat itself.",
-      "The pipeline is a modified Pan–Tompkins: high-pass filter, derivative, squaring, a moving-window integrator, then an adaptive threshold. Pan–Tompkins was built to find QRS complexes, so most of the work was retuning it in the opposite direction — toward something much shorter and sharper than a heartbeat.",
-      "I tested it against records 102, 104, 107, 113 and 217 from the MIT-BIH Arrhythmia Database, and it came out at 97% sensitivity and 99% precision. A GPIO pin goes high on every detection, and a second pin gives me a timing flag I can put on the scope to measure how long the processing actually takes."
+      ["The problem", "A pacemaker leaves a very fast, very narrow spike in an ECG. This runs on a Raspberry Pi Pico and tries to catch every one of them in real time, at 200 Hz, without firing on the heartbeat itself."],
+      ["The detection chain", "The pipeline is a modified Pan–Tompkins: high-pass filter, derivative, squaring, a moving-window integrator, then an adaptive threshold. Pan–Tompkins was built to find QRS complexes, so most of the work was retuning it in the opposite direction — toward something much shorter and sharper than a heartbeat."],
+      ["Testing and results", "I tested it against records 102, 104, 107, 113 and 217 from the MIT-BIH Arrhythmia Database, and it came out at 97% sensitivity and 99% precision. A GPIO pin goes high on every detection, and a second pin gives me a timing flag I can put on the scope to measure how long the processing actually takes."]
     ],
     camera: [
-      "This is the one I'm still working on. The idea is small and specific: turn what the camera sees into centimetres, and be able to prove the number is right.",
-      "A XIAO ESP32S3 Sense streams JPEG frames to my laptop over the USB cable — no Wi-Fi — and Python with OpenCV does the vision. Print a ChArUco board, calibrate, and then ArUco markers give you X, Y and Z in centimetres, plus where one marker sits relative to another.",
-      "So far I've checked it against computer-generated images where I already know the right answer: positions came within about 0.5 cm at 40 to 55 cm, marker-to-marker within about 0.6 cm, and the calibration recovered a known focal length to within 0.1%. Synthetic images are the easy case. What's left is measuring how much worse a real camera, a real print and a real tape measure make it — which is exactly the part I'm doing now."
+      ["The goal", "This is the one I'm still working on. The idea is small and specific: turn what the camera sees into centimetres, and be able to prove the number is right."],
+      ["The pipeline", "A XIAO ESP32S3 Sense streams JPEG frames to my laptop over the USB cable — no Wi-Fi — and Python with OpenCV does the vision. Print a ChArUco board, calibrate, and then ArUco markers give you X, Y and Z in centimetres, plus where one marker sits relative to another."],
+      ["Results so far", "So far I've checked it against computer-generated images where I already know the right answer: positions came within about 0.5 cm at 40 to 55 cm, marker-to-marker within about 0.6 cm, and the calibration recovered a known focal length to within 0.1%. Synthetic images are the easy case. What's left is measuring how much worse a real camera, a real print and a real tape measure make it — which is exactly the part I'm doing now."]
     ],
     cipher: [
-      "Two boards, one wire between them, and a game of Mastermind. Each player picks a secret four-digit cipher using digits 0 to 7, then they take turns guessing, and each guess comes back with how many digits were exactly right and how many were right but in the wrong place.",
-      "The game is the excuse; the protocol is the actual project. Every message is a packet I defined myself: a start byte, a command, a sequence number, a payload and a checksum. Two boards that both want to go first have to settle it, so each sends a random token and the higher one wins, and they retry if they tie. The per-guess feedback is packed into a single byte, two bits for each of the four positions.",
-      "Inside each board, every peripheral gets its own FreeRTOS task — UART receive and transmit, the LCD, buttons, joystick, capacitive touch, the IMU, the buzzer, EEPROM — and they're synchronised with event groups. Splitting it that way meant a slow display update couldn't make the board miss a packet."
+      ["The game", "Two boards, one wire between them, and a game of Mastermind. Each player picks a secret four-digit cipher using digits 0 to 7, then they take turns guessing, and each guess comes back with how many digits were exactly right and how many were right but in the wrong place."],
+      ["The protocol", "The game is the excuse; the protocol is the actual project. Every message is a packet I defined myself: a start byte, a command, a sequence number, a payload and a checksum. Two boards that both want to go first have to settle it, so each sends a random token and the higher one wins, and they retry if they tie. The per-guess feedback is packed into a single byte, two bits for each of the four positions."],
+      ["Firmware architecture", "Inside each board, every peripheral gets its own FreeRTOS task — UART receive and transmit, the LCD, buttons, joystick, capacitive touch, the IMU, the buzzer, EEPROM — and they're synchronised with event groups. Splitting it that way meant a slow display update couldn't make the board miss a packet."]
     ]
   };
 
@@ -97,13 +99,32 @@
 
   // ---- work list ---------------------------------------------------------------------
   $('#work-list').innerHTML = PROJECTS.map((p) => `
-    <a class="row" href="#${p.id}">
-      <span class="row-n">${p.n}</span>
-      <span class="row-art">${ART[p.id].replace('<svg ', '<svg class="row-svg" ')}</span>
-      <span class="row-main"><b>${p.title}${STATUS[p.id] ? '<em class="chip">' + STATUS[p.id] + '</em>' : ''}</b><i>${p.sub}</i></span>
-      <span class="row-desc">${shorten[p.id]}</span>
-      <span class="row-go">OPEN&nbsp;↗</span>
+    <a class="wk" href="#${p.id}">
+      <span class="wk-n">${p.n}</span>
+      <span class="wk-art">${ART[p.id].replace('<svg ', '<svg class="row-svg" aria-hidden="true" ')}</span>
+      <span class="wk-main"><b>${p.title}${STATUS[p.id] ? '<em class="chip">' + STATUS[p.id] + '</em>' : ''}</b><i>${p.sub}</i>
+        <span class="wk-desc">${shorten[p.id]}</span></span>
+      <span class="wk-go">Open ↗</span>
     </a>`).join('');
+
+  // ---- links, experience, education, stack, contact (data.js) -------------------------
+  const D = window.SITE || { links: [], experience: [], education: [], stack: [] };
+  const ext = (h) => /^https?:/.test(h) ? ' target="_blank" rel="noopener"' : '';
+  $('#links').innerHTML = D.links.map((l) => `<li><a href="${l.href}"${ext(l.href)}>${l.label}&nbsp;↗</a></li>`).join('');
+  const tl = (list) => list.map((e) => `
+    <li class="tl-item${e.todo ? ' todo' : ''}">
+      <span class="tl-when">${e.when || ''}</span>
+      <div class="tl-body"><b>${e.role}</b><span class="tl-org">${e.org}${e.where ? ' · ' + e.where : ''}</span>
+        ${(e.points || []).length ? '<ul>' + e.points.map((x) => '<li>' + x + '</li>').join('') + '</ul>' : ''}</div>
+    </li>`).join('');
+  $('#exp-list').innerHTML = tl(D.experience);
+  $('#edu-list').innerHTML = tl(D.education);
+  $('#stack-list').innerHTML = D.stack.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+  $('#contact-list').innerHTML = [
+    ['Email', '<a href="mailto:sashankvinnakota@gmail.com">sashankvinnakota@gmail.com</a>'],
+    ['LinkedIn', '<a href="https://www.linkedin.com/in/sashank-vinnakota" target="_blank" rel="noopener">sashank-vinnakota ↗</a>'],
+    ['GitHub', '<a href="https://github.com/sashankvinnakota-jpg" target="_blank" rel="noopener">sashankvinnakota-jpg ↗</a>'],
+  ].map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
 
   const esc = (s) => s.replace(/"/g, '&quot;');
   $('#sheet').innerHTML = SHOTS.map(([f, cap, kind], i) => `
@@ -149,8 +170,8 @@
   // ---- reveal on scroll ---------------------------------------------------------------
   if (window.IntersectionObserver) {
     const io = new IntersectionObserver((en) => en.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('seen'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll('.row, .cell, .rise').forEach((n) => io.observe(n));
-  } else document.querySelectorAll('.row, .cell, .rise').forEach((n) => n.classList.add('seen'));
+    document.querySelectorAll('.wk, .cell, .rise').forEach((n) => io.observe(n));
+  } else document.querySelectorAll('.wk, .cell, .rise').forEach((n) => n.classList.add('seen'));
 
   // ---- light / dark ---------------------------------------------------------------------
   const KEY = 'sv-theme';
@@ -158,7 +179,7 @@
     document.documentElement.setAttribute('data-theme', t);
     try { localStorage.setItem(KEY, t); } catch (e) {}
     const tc = document.getElementById('tc');
-    if (tc) tc.setAttribute('content', t === 'dark' ? '#131417' : '#f4f2ed');
+    if (tc) tc.setAttribute('content', t === 'dark' ? '#161714' : '#f5f3ed');
     if (window.refreshPAL) window.refreshPAL();
     if (remount && current) { const id = current; const sy = scrollY; closeLab(true); current = null; openLab(id); scrollY = sy; }
   }
@@ -186,11 +207,23 @@
     if (current === id) return;
     if (!current) scrollY = window.scrollY;
     closeLab(true); current = id; closeShot(); body.classList.add('in-lab');
-    $('#lab-name').textContent = p.title; $('#lab-eyebrow').textContent = 'SH-' + p.n + ' / ' + p.sub.toUpperCase();
+    const story = STORY[id] || [], i = PROJECTS.indexOf(p);
+    $('#lab-name').textContent = p.title;
+    $('#lab-crumb').textContent = 'Project ' + p.n + ' / ' + PROJECTS.length;
+    $('#lab-eyebrow').textContent = 'Project / ' + p.n + ' — ' + FIELD[id];
     $('#lab-desc').textContent = shorten[id];
     $('#lab-status').innerHTML = STATUS[id] ? '<em class="chip">' + STATUS[id] + '</em>' : '';
-    $('#lab-story').innerHTML = '<h2>About this project</h2>' + (STORY[id] || []).map((t) => '<p>' + t + '</p>').join('');
-    $('#lab-notice').textContent = 'What is real: ' + p.badge;
+    $('#lab-spec').innerHTML = [['Platform', p.sub], ['Stack', p.tags.join(' · ')],
+      ['Status', STATUS[id] || 'Working'], ['Source', `<a href="${GH + p.repo}" target="_blank" rel="noopener">${p.repo} ↗</a>`]]
+      .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+    const secs = [['fig-1', 'Interactive model']].concat(story.map(([h], k) => ['s-' + (k + 1), h]));
+    $('#lab-toc').innerHTML = '<span>Contents</span><ol>' + secs.map(([a, h], k) =>
+      `<li><a href="#" data-sec="${a}"><i>${String(k + 1).padStart(2, '0')}</i>${h}</a></li>`).join('') + '</ol>';
+    $('#lab-story').innerHTML = story.map(([h, t], k) =>
+      `<section id="s-${k + 1}"><h2><i>${String(k + 2).padStart(2, '0')} —</i> ${h}</h2><p>${t}</p></section>`).join('');
+    $('#lab-notice').innerHTML = '<b>What is real</b> ' + p.badge;
+    const pv = PROJECTS[(i + PROJECTS.length - 1) % PROJECTS.length], nx = PROJECTS[(i + 1) % PROJECTS.length];
+    $('#lab-pager').innerHTML = `<a href="#${pv.id}"><span>← Previous · ${pv.n}</span>${pv.title}</a><a href="#${nx.id}" class="nx"><span>Next · ${nx.n} →</span>${nx.title}</a>`;
     $('#lab-src').href = GH + p.repo;
     try { cleanup = window.Labs[id].mount($('#lab-root')); }
     catch (e) { $('#lab-root').innerHTML = `<div class="err">This simulation needs WebGL, and it failed to start: ${String(e.message || e)}</div>`; console.error(e); }
@@ -211,6 +244,10 @@
     const t = document.getElementById(a.dataset.to);
     requestAnimationFrame(() => t && t.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   }));
-  addEventListener('scroll', () => document.querySelector('.top').classList.toggle('solid', scrollY !== null && window.scrollY > 40), { passive: true });
+  addEventListener('scroll', () => document.querySelector('#top').classList.toggle('scrolled', window.scrollY > 8), { passive: true });
+  // in-page jumps on the project sheet (the hash is used for routing, so scroll instead of linking)
+  const jump = (id) => { const t = document.getElementById(id); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  $('#lab-toc').addEventListener('click', (e) => { const a = e.target.closest('[data-sec]'); if (a) { e.preventDefault(); jump(a.dataset.sec); } });
+  $('#lab-launch').onclick = (e) => { e.preventDefault(); jump('fig-1'); };
   window.addEventListener('hashchange', route); route();
 })();

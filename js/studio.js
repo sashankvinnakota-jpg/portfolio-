@@ -1,7 +1,7 @@
 /* studio.js -- product-shot 3D toolkit: soft studio lighting, bevelled geometry, shadows, drafting callouts. */
 (function (g) {
   'use strict';
-  const ACC = 0xc4432a;
+  const ACC = 0x9c5038;
 
   // ---- bevelled / rounded boxes -------------------------------------------------------------
   // face:'xy' -> rounded in the XY plane, depth along Z (screens, slabs).  face:'xz' -> rounded in plan view, height along Y.
