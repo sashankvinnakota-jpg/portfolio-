@@ -16,7 +16,8 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--pg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--pg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+#home img,#home video{max-width:100%}
 body.locked{overflow:hidden}
 body.in-lab #home{display:none}
 body:not(.in-lab) #lab-wrap{display:none}
@@ -37,7 +38,7 @@ a{color:inherit}
 .top nav a:hover{color:var(--acc)}
 
 /* ---- the notebook column ---- */
-.nb{max-width:calc(var(--col) + 2*clamp(20px,5vw,40px));margin:0 auto;padding:0 clamp(20px,5vw,40px)}
+.nb{max-width:min(100%,calc(var(--col) + 2*clamp(20px,5vw,40px)));margin:0 auto;padding:0 clamp(20px,5vw,40px);box-sizing:border-box}
 .intro{padding:clamp(48px,10vh,96px) 0 0}
 .intro-meta{display:flex;flex-wrap:wrap;gap:6px 18px;font:400 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
 .intro-meta span+span:before{content:'·';margin-right:18px;color:var(--rule-strong)}
@@ -213,8 +214,7 @@ a{color:inherit}
 
 /* the opening photograph */
 .intro-shot{margin:28px 0 0;padding:0}
-.intro-shot img{display:block;width:100%;height:clamp(200px,34vw,360px);object-fit:cover;object-position:52% 46%;
-  border:1px solid var(--rule);background:var(--cellbg)}
+.intro-shot img{display:block;width:100%;height:auto;border:1px solid var(--rule);background:var(--cellbg)}
 .intro-shot figcaption{display:flex;gap:14px;align-items:baseline;margin-top:9px;
   font:400 11px var(--mono);letter-spacing:.05em;color:var(--dim)}
 .intro-shot figcaption span{color:var(--acc);letter-spacing:.1em;text-transform:uppercase;flex:none}
