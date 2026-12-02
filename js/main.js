@@ -40,6 +40,15 @@
   const ART = {"bcg": "<svg viewBox=\"0 0 120 70\"><path d=\"M6 20h26v10H6z\"/><path d=\"M32 25h30\"/><rect x=\"60\" y=\"21\" width=\"7\" height=\"8\"/><path class=\"th\" d=\"M19 30v6M19 36h-6M19 36h6\"/><path class=\"a\" d=\"M6 56l14 0 4-12 5 24 5-18 4 6h12\"/><path d=\"M74 44h42M74 52h42\" class=\"th\"/><path d=\"M70 14h46v46H70z\"/><rect x=\"78\" y=\"22\" width=\"12\" height=\"10\"/><circle cx=\"100\" cy=\"27\" r=\"3\" class=\"a\"/><path class=\"th\" d=\"M78 38h30M78 42h22\"/></svg>", "hub": "<svg viewBox=\"0 0 120 70\"><path d=\"M14 54 L106 54 L106 62 L14 62Z\"/><path d=\"M26 54 L34 14 L86 14 L94 54\"/><rect x=\"40\" y=\"20\" width=\"40\" height=\"26\" class=\"a\"/><path class=\"th\" d=\"M44 25h22M44 30h30M44 35h18\"/><circle cx=\"34\" cy=\"58\" r=\"1.6\"/><circle cx=\"46\" cy=\"58\" r=\"1.6\"/><circle cx=\"58\" cy=\"58\" r=\"1.6\"/><circle cx=\"70\" cy=\"58\" r=\"1.6\"/><circle cx=\"82\" cy=\"58\" r=\"1.6\" class=\"a\"/></svg>", "wearable": "<svg viewBox=\"0 0 120 70\"><path d=\"M44 4h32l3 16H41Z\"/><path d=\"M41 50h38l-3 16H44Z\"/><rect x=\"38\" y=\"20\" width=\"44\" height=\"30\" rx=\"8\"/><rect x=\"45\" y=\"26\" width=\"30\" height=\"18\" rx=\"3\" class=\"a\"/><path class=\"th\" d=\"M48 36l5-5 4 8 4-6 5 3\"/><path class=\"th\" d=\"M82 30h4v10h-4\"/></svg>", "pace": "<svg viewBox=\"0 0 120 70\"><rect x=\"30\" y=\"10\" width=\"60\" height=\"50\" rx=\"3\"/><rect x=\"48\" y=\"24\" width=\"24\" height=\"22\"/><path class=\"th\" d=\"M30 20h-8M30 30h-8M30 40h-8M30 50h-8M90 20h8M90 30h8M90 40h8M90 50h8\"/><path class=\"a\" d=\"M8 66l10-0 4-10 4 18 4-14 6 6h10\"/><circle cx=\"84\" cy=\"16\" r=\"2\" class=\"a\"/></svg>", "camera": "<svg viewBox=\"0 0 120 70\"><rect x=\"8\" y=\"22\" width=\"26\" height=\"26\" rx=\"3\"/><circle cx=\"21\" cy=\"35\" r=\"7\"/><circle cx=\"21\" cy=\"35\" r=\"3\" class=\"a\"/><path class=\"th\" d=\"M34 28L100 8M34 42L100 62M100 8v54\"/><rect x=\"82\" y=\"26\" width=\"14\" height=\"14\" class=\"a\"/><path class=\"th\" d=\"M85 29h3v3h-3zM90 34h3v3h-3z\"/></svg>", "cipher": "<svg viewBox=\"0 0 120 70\"><rect x=\"6\" y=\"14\" width=\"34\" height=\"42\" rx=\"4\"/><rect x=\"80\" y=\"14\" width=\"34\" height=\"42\" rx=\"4\"/><rect x=\"12\" y=\"20\" width=\"22\" height=\"12\"/><rect x=\"86\" y=\"20\" width=\"22\" height=\"12\"/><path class=\"a\" d=\"M40 40h40\"/><circle cx=\"60\" cy=\"40\" r=\"2.5\" class=\"a\"/><circle cx=\"14\" cy=\"44\" r=\"2\"/><circle cx=\"22\" cy=\"44\" r=\"2\"/><circle cx=\"30\" cy=\"44\" r=\"2\"/><circle cx=\"88\" cy=\"44\" r=\"2\"/><circle cx=\"96\" cy=\"44\" r=\"2\"/><circle cx=\"104\" cy=\"44\" r=\"2\"/></svg>"};
 
 
+  // ---- extra figures per project ---------------------------------------------------------
+  const FIGURES = {
+    bcg: [
+      ['img/fig/ecg-board.jpg', 'The ECG board as fabricated — top layer in the Gerber viewer. Instrumentation-amplifier front end on the left, the Pico header down the right, the digital potentiometer and DAC bottom centre. 4 layers, built by JLCPCB.'],
+      ['img/fig/bcg-frontend.jpg', 'The BCG front end, v3.3. Three TLV271 stages on ±3.3 V: a bootstrapped buffer at about 332 MΩ, a 0.072–15.4 Hz pre-filter, then ×114 and an inverting ×2.1 that also shifts the output to 1.35 V for the ADC. The pencilled-in numbers are what the stages actually measured, not what they were designed for.'],
+      ['img/fig/bcg-stage-gains.jpg', 'Checking the gain stage by stage with a 2 Hz sine in. Left: 7.27 mV RMS into stage 1, 711 mV out of stage 2 — ×98 against a designed ×114. Right: the output stage at 319.8 mV RMS sitting on the 1.45 V bias, ×4.5 over the pair.'],
+    ]
+  };
+
   // ---- status + long-form write-ups ---------------------------------------------------
   const STATUS = { wearable: 'In progress', camera: 'In progress' };
 
@@ -165,17 +174,26 @@
     lbN.textContent = String(li + 1).padStart(2, '0') + ' / ' + SHOTS.length;
     lb.classList.add('on'); document.body.classList.add('locked');
   }
-  function closeShot() { lb.classList.remove('on'); document.body.classList.remove('locked');
+  function closeShot() { lb.classList.remove('on'); lb.classList.remove('single'); document.body.classList.remove('locked');
     lbImg.removeAttribute('src'); lbVid.pause(); lbVid.removeAttribute('src'); li = -1; }
   $('#sheet').addEventListener('click', (e) => { const c = e.target.closest('.cell'); if (c) openShot(+c.dataset.i); });
+  document.addEventListener('click', (e) => {
+    const f = e.target.closest('.fig-open'); if (!f) return;
+    e.preventDefault(); li = -1;
+    lbVid.pause(); lbVid.removeAttribute('src'); lbVid.hidden = true;
+    lbImg.hidden = false; lbImg.src = f.dataset.src; lbImg.alt = f.dataset.cap;
+    lbCap.textContent = f.dataset.cap; lbN.textContent = 'FIGURE';
+    lb.classList.add('on'); lb.classList.add('single'); document.body.classList.add('locked');
+  });
   $('#lb-close').onclick = closeShot;
   $('#lb-prev').onclick = (e) => { e.stopPropagation(); openShot(li - 1); };
   $('#lb-next').onclick = (e) => { e.stopPropagation(); openShot(li + 1); };
   lb.addEventListener('click', (e) => { if (e.target === lb || e.target.id === 'lb-stage') closeShot(); });
   document.addEventListener('keydown', (e) => {
-    if (li < 0) return;
-    if (e.key === 'Escape') closeShot();
-    else if (e.key === 'ArrowLeft') openShot(li - 1);
+    if (!lb.classList.contains('on')) return;
+    if (e.key === 'Escape') return closeShot();
+    if (li < 0) return;                       // a single figure: no previous or next
+    if (e.key === 'ArrowLeft') openShot(li - 1);
     else if (e.key === 'ArrowRight') openShot(li + 1);
   });
 
@@ -233,6 +251,10 @@
       `<li><a href="#" data-sec="${a}"><i>${String(k + 1).padStart(2, '0')}</i>${h}</a></li>`).join('') + '</ol>';
     $('#lab-story').innerHTML = story.map(([h, t], k) =>
       `<section id="s-${k + 1}"><h2><i>${String(k + 2).padStart(2, '0')} —</i> ${h}</h2><p>${t}</p></section>`).join('');
+    const figs = FIGURES[id] || [];
+    $('#lab-figs').innerHTML = figs.map(([src, cap], k) =>
+      `<figure class="fig"><button class="fig-open" data-src="${src}" data-cap="${cap.replace(/"/g, '&quot;')}" aria-label="Enlarge figure ${k + 2}"><img src="${src}" alt="${cap.replace(/"/g, '&quot;')}" loading="lazy" decoding="async"></button>`
+      + `<figcaption><span>Fig. ${k + 2}</span>${cap}</figcaption></figure>`).join('');
     $('#lab-notice').innerHTML = '<b>What is real</b> ' + p.badge;
     const pv = PROJECTS[(i + PROJECTS.length - 1) % PROJECTS.length], nx = PROJECTS[(i + 1) % PROJECTS.length];
     $('#lab-pager').innerHTML = `<a href="#${pv.id}"><span>← Previous · ${pv.n}</span>${pv.title}</a><a href="#${nx.id}" class="nx"><span>Next · ${nx.n} →</span>${nx.title}</a>`;
