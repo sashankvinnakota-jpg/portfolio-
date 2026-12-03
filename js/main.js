@@ -26,9 +26,10 @@
     { id: 'bcg', n: '06', title: 'ECG + BCG Monitor', sub: 'Raspberry Pi Pico 2 · analog front end', repo: 'ecg-bcg-monitor',
       blurb: 'Heart and breathing measured two ways at once: a 4-layer ECG board, and a piezo sensor under the body picking up the recoil of each heartbeat.',
       tags: ['Pico 2', 'TLV271 front end', 'Altium 4-layer', 'KiCad', 'Python / SciPy'],
-      badge: 'The recording is real — 90 s of data/T16_ecg.csv, both channels sampled together at 250 Hz. The filter bands, the R-peak and J-peak detectors and the matching window are the ones in pc/analyze.py, run here in your browser. Nothing about the signal is synthesised.' },
+      badge: 'Every figure below is measured, not simulated. The two charts come from 90 s of data/T16_ecg.csv — a real simultaneous ECG and BCG recording — analysed with the bands and detectors in pc/analyze.py. The board, the schematic and the scope captures are from the repository.' },
   ];
   const $ = (s) => document.querySelector(s);
+  const FIGCAP = { bcg: 'The analog front end, v3.3 · hover any part' };
   const FIELD = { hub: 'Embedded systems', wearable: 'Biomedical · embedded', pace: 'Biomedical signal processing',
     camera: 'Computer vision', cipher: 'Real-time systems', bcg: 'Biomedical instrumentation' };
   const shorten = { hub: 'Desk display that pairs with a laptop over BLE with bonded, encrypted reconnection: buttons, alarm, media, stocks and a Claude assistant.',
@@ -43,6 +44,8 @@
   // ---- extra figures per project ---------------------------------------------------------
   const FIGURES = {
     bcg: [
+      ['img/fig/bcg-beats.jpg', 'Every beat in the 90-second window, cut out and laid on top of its own R-peak — 91 of them. The ECG traces fall on each other, which is the control. The BCG traces are a mess one at a time, but averaged they produce a clear bump inside the shaded window, which is the whole argument that the circuit is seeing the heartbeat and not noise. The dashed line is the measured median, 264 ms.', 'img/fig/bcg-beats-dark.jpg'],
+      ['img/fig/bcg-hr.jpg', 'Heart rate read from the BCG alone against the ECG as reference. The band is ±5 bpm. Where the red line sits inside it the piezo is giving a usable rate; where it leaves, it is counting the wrong things. That is the accuracy problem in one picture.', 'img/fig/bcg-hr-dark.jpg'],
       ['img/fig/ecg-board.jpg', 'The ECG board as fabricated — top layer in the Gerber viewer. Instrumentation-amplifier front end on the left, the Pico header down the right, the digital potentiometer and DAC bottom centre. 4 layers, built by JLCPCB.'],
       ['img/fig/bcg-frontend.jpg', 'The BCG front end, v3.3. Three TLV271 stages on ±3.3 V: a bootstrapped buffer at about 332 MΩ, a 0.072–15.4 Hz pre-filter, then ×114 and an inverting ×2.1 that also shifts the output to 1.35 V for the ADC. The pencilled-in numbers are what the stages actually measured, not what they were designed for.'],
       ['img/fig/bcg-stage-gains.jpg', 'Checking the gain stage by stage with a 2 Hz sine in. Left: 7.27 mV RMS into stage 1, 711 mV out of stage 2 — ×98 against a designed ×114. Right: the output stage at 319.8 mV RMS sitting on the 1.45 V bias, ×4.5 over the pair.'],
@@ -78,7 +81,7 @@
       ["Two ways of seeing the same heartbeat", "An ECG measures the electrical command to contract. Ballistocardiography measures what the body does about it: each time the heart ejects blood, the whole body recoils a little, and a piezo sensor under you can feel it. I wanted both at once, on the same Pico 2, sampled in the same instant, so that one could be used to check the other."],
       ["The hard part is the front end", "The recoil signal is tiny and very slow, which makes it awkward twice over. A piezo behaves like a capacitor, so anything less than an enormous input impedance quietly drains the low-frequency content before you ever see it. I ended up with a bootstrapped buffer that gets the input resistance up around 332 megohms, then a pre-filter from 0.072 to 15.4 Hz, then the gain in two stages for a total of about 210. The capacitors in that pre-filter have to be film, not electrolytic, because at 0.07 Hz an electrolytic's leakage is the signal."],
       ["The ECG board", "A 4-layer board I laid out in Altium: instrumentation-amplifier front end, an SPI digital potentiometer so gain can be changed in firmware, an I2C DAC, and a charge pump to make the negative rail. The Gerbers in the repo are the package that went to JLCPCB."],
-      ["What the measurements say", "This is where it gets interesting, and not in a flattering way. Against the ECG as reference, the J-peak in the BCG lands a median of about 265 milliseconds after the R-peak, which matches the literature and tells me the circuit really is seeing the heartbeat. But reading a reliable heart rate from the BCG alone is much harder: beat detection sits near 55% sensitivity, and in the 177-second recording only 7 of 34 ten-second windows produced a usable rate at all."],
+      ["What the measurements say", "This is where it gets interesting, and not in a flattering way. Stack 91 beats on top of their own R-peaks and the BCG produces a clear bump a median of 264 milliseconds later, which matches the literature and tells me the circuit really is seeing the heartbeat. But reading a reliable heart rate from the BCG alone is much harder: beat detection sits near 55% sensitivity, and in the 177-second recording only 7 of 34 ten-second windows produced a usable rate at all. The second chart shows exactly where it holds and where it gives up."],
       ["Why I am not hiding that", "The honest summary is that the hardware works and the signal is real, while the accuracy is not yet good enough to be useful. A single global threshold cannot cope with how much the amplitude drifts as a person settles, which is the main reason so many windows fail. Mattress type and sensor placement are the next things to test, and the data README lists every recording I threw away and what went wrong with it."],
     ],
     cipher: [
@@ -181,7 +184,8 @@
     const f = e.target.closest('.fig-open'); if (!f) return;
     e.preventDefault(); li = -1;
     lbVid.pause(); lbVid.removeAttribute('src'); lbVid.hidden = true;
-    lbImg.hidden = false; lbImg.src = f.dataset.src; lbImg.alt = f.dataset.cap;
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    lbImg.hidden = false; lbImg.src = (dark && f.dataset.dark) ? f.dataset.dark : f.dataset.src; lbImg.alt = f.dataset.cap;
     lbCap.textContent = f.dataset.cap; lbN.textContent = 'FIGURE';
     lb.classList.add('on'); lb.classList.add('single'); document.body.classList.add('locked');
   });
@@ -246,20 +250,32 @@
     $('#lab-spec').innerHTML = [['Platform', p.sub], ['Stack', p.tags.join(' · ')],
       ['Status', STATUS[id] || 'Working'], ['Source', `<a href="${GH + p.repo}" target="_blank" rel="noopener">${p.repo} ↗</a>`]]
       .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
-    const secs = [['fig-1', 'Interactive model']].concat(story.map(([h], k) => ['s-' + (k + 1), h]));
+    const hasLab = !!window.Labs[id];
+    document.getElementById('fig-1').hidden = !hasLab;
+    const fc = document.querySelector('#fig-1 figcaption');
+    if (fc) fc.innerHTML = '<span>Fig. 1</span>' + (FIGCAP[id] || 'Interactive model · drag to orbit, scroll to zoom');
+    $('#lab-launch').hidden = !hasLab;
+    $('#lab-launch').textContent = (FIGCAP[id] ? 'Open the circuit ↓' : 'Launch simulation ↓');
+    const secs = (hasLab ? [['fig-1', 'Interactive model']] : []).concat(story.map(([h], k) => ['s-' + (k + 1), h]));
     $('#lab-toc').innerHTML = '<span>Contents</span><ol>' + secs.map(([a, h], k) =>
       `<li><a href="#" data-sec="${a}"><i>${String(k + 1).padStart(2, '0')}</i>${h}</a></li>`).join('') + '</ol>';
     $('#lab-story').innerHTML = story.map(([h, t], k) =>
-      `<section id="s-${k + 1}"><h2><i>${String(k + 2).padStart(2, '0')} —</i> ${h}</h2><p>${t}</p></section>`).join('');
+      `<section id="s-${k + 1}"><h2><i>${String(k + (hasLab ? 2 : 1)).padStart(2, '0')} —</i> ${h}</h2><p>${t}</p></section>`).join('');
     const figs = FIGURES[id] || [];
-    $('#lab-figs').innerHTML = figs.map(([src, cap], k) =>
-      `<figure class="fig"><button class="fig-open" data-src="${src}" data-cap="${cap.replace(/"/g, '&quot;')}" aria-label="Enlarge figure ${k + 2}"><img src="${src}" alt="${cap.replace(/"/g, '&quot;')}" loading="lazy" decoding="async"></button>`
-      + `<figcaption><span>Fig. ${k + 2}</span>${cap}</figcaption></figure>`).join('');
+    const f0 = hasLab ? 2 : 1;
+    $('#lab-figs').innerHTML = figs.map(([src, cap, darkSrc], k) => {
+      const esc = cap.replace(/"/g, '&quot;');
+      const img = darkSrc
+        ? `<img class="only-light" src="${src}" alt="${esc}" loading="lazy" decoding="async"><img class="only-dark" src="${darkSrc}" alt="${esc}" loading="lazy" decoding="async">`
+        : `<img src="${src}" alt="${esc}" loading="lazy" decoding="async">`;
+      return `<figure class="fig"><button class="fig-open" data-src="${src}" data-dark="${darkSrc || ''}" data-cap="${esc}" aria-label="Enlarge figure ${k + f0}">${img}</button>`
+        + `<figcaption><span>Fig. ${k + f0}</span>${cap}</figcaption></figure>`;
+    }).join('');
     $('#lab-notice').innerHTML = '<b>What is real</b> ' + p.badge;
     const pv = PROJECTS[(i + PROJECTS.length - 1) % PROJECTS.length], nx = PROJECTS[(i + 1) % PROJECTS.length];
     $('#lab-pager').innerHTML = `<a href="#${pv.id}"><span>← Previous · ${pv.n}</span>${pv.title}</a><a href="#${nx.id}" class="nx"><span>Next · ${nx.n} →</span>${nx.title}</a>`;
     $('#lab-src').href = GH + p.repo;
-    try { cleanup = window.Labs[id].mount($('#lab-root')); }
+    try { if (hasLab) cleanup = window.Labs[id].mount($('#lab-root')); }
     catch (e) { $('#lab-root').innerHTML = `<div class="err">This simulation needs WebGL, and it failed to start: ${String(e.message || e)}</div>`; console.error(e); }
     window.scrollTo(0, 0);
   }
