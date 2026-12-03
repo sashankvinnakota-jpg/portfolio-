@@ -233,3 +233,58 @@ a{color:inherit}
 .lb.single .lb-arrow{display:none}
 @media(max-width:680px){.fig{margin-top:24px}.fig figcaption{font-size:10.5px;gap:9px}}
 :root[data-theme="dark"] .fig-open img{filter:brightness(.92)}
+.fig-open img.only-dark{display:none}
+:root[data-theme="dark"] .fig-open img.only-light{display:none}
+:root[data-theme="dark"] .fig-open img.only-dark{display:block}
+#fig-1[hidden]{display:none}
+
+/* interactive schematic */
+.sch-wrap{border:1px solid var(--rule);background:var(--paper3);padding:4px 6px}
+#bg-svg{display:block;width:100%;height:auto}
+#bg-svg path{fill:none;stroke:var(--ink);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#bg-svg path.thin{stroke-width:1.1;opacity:.6}
+#bg-svg .body{fill:var(--paper);stroke:var(--ink);stroke-width:1.9}
+#bg-svg .jn{fill:var(--ink);stroke:none}
+#bg-svg text{font-family:var(--mono);fill:var(--ink)}
+#bg-svg .ref{font-size:12px;font-weight:500}
+#bg-svg .val{font-size:10.5px;fill:var(--mute)}
+#bg-svg .pin{font-size:14px}
+#bg-svg .nd{font-size:11px;fill:var(--mute)}
+#bg-svg .out{font-size:11.5px;fill:var(--acc)}
+#bg-svg .out2{font-size:10px;fill:var(--mute)}
+#bg-svg .zone{fill:none;stroke:var(--rule);stroke-width:1;stroke-dasharray:4 4}
+#bg-svg .zl{font-size:10.5px;fill:var(--mute);letter-spacing:.04em}
+#bg-svg .tp circle{fill:var(--paper);stroke:var(--acc);stroke-width:1.8}
+#bg-svg .tp text{font-size:9.5px;fill:var(--acc)}
+#bg-svg .hit{fill:transparent;stroke:none;cursor:pointer}
+#bg-svg .stage{transition:opacity .18s}
+#bg-svg .stage.dim{opacity:.28}
+#bg-svg .pt.on path:not(.hit),#bg-svg .pt.on .body{stroke:var(--acc)}
+#bg-svg .pt.on .ref{fill:var(--acc)}
+.partcard{border-left:2px solid var(--acc);padding:2px 0 2px 14px;margin:4px 0 16px}
+.partcard h4{margin:0 0 7px;font:500 14px var(--sans);display:flex;gap:10px;align-items:baseline}
+.partcard h4 em{font:400 11px var(--mono);font-style:normal;color:var(--mute)}
+.partcard p{margin:0;font-size:13px;line-height:1.66;color:var(--body,#33363c)}
+.wave{border:1px solid var(--rule);padding:10px 12px 8px}
+.wave-head{display:flex;flex-direction:column;gap:3px;margin-bottom:8px}
+.wave-head b{font:500 11px var(--mono);letter-spacing:.04em}
+.wave-head span{font-size:11px;line-height:1.5;color:var(--mute)}
+#bg-wave{display:block;width:100%;height:120px}
+#bg-det{display:block;width:100%;height:230px;border:1px solid var(--rule);margin:4px 0 10px}
+.note.small{font-size:11.5px;line-height:1.6;color:var(--mute)}
+@media(max-width:900px){#bg-wave{height:100px}#bg-det{height:190px}}
+/* the circuit gets the full width; its panel sits underneath */
+.lab-layout.wide{display:block}
+.lab-layout.wide .stage-col{width:100%}
+.lab-layout.wide .side{width:auto;max-width:none;border-left:0;border-top:1px solid var(--rule);margin-top:18px;padding:16px 0 0;
+  display:grid;grid-template-columns:1fr 1fr;gap:0 26px;align-items:start}
+.lab-layout.wide .tabs{grid-column:1 / -1}
+.lab-layout.wide .pane.on[data-p="chain"]{display:contents}
+.lab-layout.wide #bg-hint,.lab-layout.wide .partcard{grid-column:1;margin-top:14px}
+.lab-layout.wide .wave{grid-column:2;margin-top:14px}
+.lab-layout.wide .pane[data-p="det"]{grid-column:1 / -1}
+@media(max-width:860px){
+  .lab-layout.wide .side{grid-template-columns:1fr}
+  .lab-layout.wide #bg-hint,.lab-layout.wide .partcard,.lab-layout.wide .wave{grid-column:1}
+}
+#lab-root.auto-h{height:auto}
