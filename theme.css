@@ -220,3 +220,16 @@ a{color:inherit}
 .intro-shot figcaption span{color:var(--acc);letter-spacing:.1em;text-transform:uppercase;flex:none}
 :root[data-theme="dark"] .intro-shot img{filter:brightness(.9)}
 @media(max-width:680px){.intro-shot{margin-top:22px}.intro-shot figcaption{font-size:10px;gap:10px}}
+
+/* per-project figures */
+.figs{max-width:var(--col);margin:0 auto}
+.figs:empty{display:none}
+.fig{margin:34px 0 0;padding:0}
+.fig-open{display:block;width:100%;padding:0;border:1px solid var(--rule);background:var(--cellbg);cursor:zoom-in;line-height:0}
+.fig-open:hover{border-color:var(--acc)}
+.fig-open img{display:block;width:100%;height:auto}
+.fig figcaption{display:flex;gap:14px;align-items:baseline;margin-top:9px;font:400 11.5px var(--mono);line-height:1.6;color:var(--dim)}
+.fig figcaption span{color:var(--acc);letter-spacing:.1em;text-transform:uppercase;flex:none}
+.lb.single .lb-arrow{display:none}
+@media(max-width:680px){.fig{margin-top:24px}.fig figcaption{font-size:10.5px;gap:9px}}
+:root[data-theme="dark"] .fig-open img{filter:brightness(.92)}

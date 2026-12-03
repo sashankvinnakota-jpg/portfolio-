@@ -23,17 +23,31 @@
       blurb: 'Two boards, one UART link, a custom packet protocol and a code-cracking game, built on a task-per-peripheral FreeRTOS design.',
       tags: ['PSoC 6', 'FreeRTOS', 'UART IPC', 'ModusToolbox'],
       badge: 'Packet framing, commands, payloads and checksum are the real ones. The handshake order is simplified and board B is a browser AI.' },
+    { id: 'bcg', n: '06', title: 'ECG + BCG Monitor', sub: 'Raspberry Pi Pico 2 · analog front end', repo: 'ecg-bcg-monitor',
+      blurb: 'Heart and breathing measured two ways at once: a 4-layer ECG board, and a piezo sensor under the body picking up the recoil of each heartbeat.',
+      tags: ['Pico 2', 'TLV271 front end', 'Altium 4-layer', 'KiCad', 'Python / SciPy'],
+      badge: 'The recording is real — 90 s of data/T16_ecg.csv, both channels sampled together at 250 Hz. The filter bands, the R-peak and J-peak detectors and the matching window are the ones in pc/analyze.py, run here in your browser. Nothing about the signal is synthesised.' },
   ];
   const $ = (s) => document.querySelector(s);
   const FIELD = { hub: 'Embedded systems', wearable: 'Biomedical · embedded', pace: 'Biomedical signal processing',
-    camera: 'Computer vision', cipher: 'Real-time systems' };
+    camera: 'Computer vision', cipher: 'Real-time systems', bcg: 'Biomedical instrumentation' };
   const shorten = { hub: 'Desk display that pairs with a laptop over BLE with bonded, encrypted reconnection: buttons, alarm, media, stocks and a Claude assistant.',
     wearable: 'ESP32 wearable with an IMU, PPG sensor and OLED. Register-level drivers and FreeRTOS tasks share one I²C bus.',
     pace: 'Real-time pacemaker spike detector on a Raspberry Pi Pico at 200 Hz: 97% sensitivity and 99% precision across five MIT-BIH records.',
     camera: 'Turns camera pixels into centimetres with ArUco markers and a calibrated pinhole model. About 0.5 cm accuracy at 40–55 cm on synthetic data.',
+    bcg: 'Heart and breathing read two ways at once on a Pico 2 — a 4-layer ECG board, and a piezo under the body sensing the recoil of each beat.',
     cipher: 'Two PSoC boards on one UART link, a custom packet protocol and a code-cracking game.' };
-  const ART = {"hub": "<svg viewBox=\"0 0 120 70\"><path d=\"M14 54 L106 54 L106 62 L14 62Z\"/><path d=\"M26 54 L34 14 L86 14 L94 54\"/><rect x=\"40\" y=\"20\" width=\"40\" height=\"26\" class=\"a\"/><path class=\"th\" d=\"M44 25h22M44 30h30M44 35h18\"/><circle cx=\"34\" cy=\"58\" r=\"1.6\"/><circle cx=\"46\" cy=\"58\" r=\"1.6\"/><circle cx=\"58\" cy=\"58\" r=\"1.6\"/><circle cx=\"70\" cy=\"58\" r=\"1.6\"/><circle cx=\"82\" cy=\"58\" r=\"1.6\" class=\"a\"/></svg>", "wearable": "<svg viewBox=\"0 0 120 70\"><path d=\"M44 4h32l3 16H41Z\"/><path d=\"M41 50h38l-3 16H44Z\"/><rect x=\"38\" y=\"20\" width=\"44\" height=\"30\" rx=\"8\"/><rect x=\"45\" y=\"26\" width=\"30\" height=\"18\" rx=\"3\" class=\"a\"/><path class=\"th\" d=\"M48 36l5-5 4 8 4-6 5 3\"/><path class=\"th\" d=\"M82 30h4v10h-4\"/></svg>", "pace": "<svg viewBox=\"0 0 120 70\"><rect x=\"30\" y=\"10\" width=\"60\" height=\"50\" rx=\"3\"/><rect x=\"48\" y=\"24\" width=\"24\" height=\"22\"/><path class=\"th\" d=\"M30 20h-8M30 30h-8M30 40h-8M30 50h-8M90 20h8M90 30h8M90 40h8M90 50h8\"/><path class=\"a\" d=\"M8 66l10-0 4-10 4 18 4-14 6 6h10\"/><circle cx=\"84\" cy=\"16\" r=\"2\" class=\"a\"/></svg>", "camera": "<svg viewBox=\"0 0 120 70\"><rect x=\"8\" y=\"22\" width=\"26\" height=\"26\" rx=\"3\"/><circle cx=\"21\" cy=\"35\" r=\"7\"/><circle cx=\"21\" cy=\"35\" r=\"3\" class=\"a\"/><path class=\"th\" d=\"M34 28L100 8M34 42L100 62M100 8v54\"/><rect x=\"82\" y=\"26\" width=\"14\" height=\"14\" class=\"a\"/><path class=\"th\" d=\"M85 29h3v3h-3zM90 34h3v3h-3z\"/></svg>", "cipher": "<svg viewBox=\"0 0 120 70\"><rect x=\"6\" y=\"14\" width=\"34\" height=\"42\" rx=\"4\"/><rect x=\"80\" y=\"14\" width=\"34\" height=\"42\" rx=\"4\"/><rect x=\"12\" y=\"20\" width=\"22\" height=\"12\"/><rect x=\"86\" y=\"20\" width=\"22\" height=\"12\"/><path class=\"a\" d=\"M40 40h40\"/><circle cx=\"60\" cy=\"40\" r=\"2.5\" class=\"a\"/><circle cx=\"14\" cy=\"44\" r=\"2\"/><circle cx=\"22\" cy=\"44\" r=\"2\"/><circle cx=\"30\" cy=\"44\" r=\"2\"/><circle cx=\"88\" cy=\"44\" r=\"2\"/><circle cx=\"96\" cy=\"44\" r=\"2\"/><circle cx=\"104\" cy=\"44\" r=\"2\"/></svg>"};
+  const ART = {"bcg": "<svg viewBox=\"0 0 120 70\"><path d=\"M6 20h26v10H6z\"/><path d=\"M32 25h30\"/><rect x=\"60\" y=\"21\" width=\"7\" height=\"8\"/><path class=\"th\" d=\"M19 30v6M19 36h-6M19 36h6\"/><path class=\"a\" d=\"M6 56l14 0 4-12 5 24 5-18 4 6h12\"/><path d=\"M74 44h42M74 52h42\" class=\"th\"/><path d=\"M70 14h46v46H70z\"/><rect x=\"78\" y=\"22\" width=\"12\" height=\"10\"/><circle cx=\"100\" cy=\"27\" r=\"3\" class=\"a\"/><path class=\"th\" d=\"M78 38h30M78 42h22\"/></svg>", "hub": "<svg viewBox=\"0 0 120 70\"><path d=\"M14 54 L106 54 L106 62 L14 62Z\"/><path d=\"M26 54 L34 14 L86 14 L94 54\"/><rect x=\"40\" y=\"20\" width=\"40\" height=\"26\" class=\"a\"/><path class=\"th\" d=\"M44 25h22M44 30h30M44 35h18\"/><circle cx=\"34\" cy=\"58\" r=\"1.6\"/><circle cx=\"46\" cy=\"58\" r=\"1.6\"/><circle cx=\"58\" cy=\"58\" r=\"1.6\"/><circle cx=\"70\" cy=\"58\" r=\"1.6\"/><circle cx=\"82\" cy=\"58\" r=\"1.6\" class=\"a\"/></svg>", "wearable": "<svg viewBox=\"0 0 120 70\"><path d=\"M44 4h32l3 16H41Z\"/><path d=\"M41 50h38l-3 16H44Z\"/><rect x=\"38\" y=\"20\" width=\"44\" height=\"30\" rx=\"8\"/><rect x=\"45\" y=\"26\" width=\"30\" height=\"18\" rx=\"3\" class=\"a\"/><path class=\"th\" d=\"M48 36l5-5 4 8 4-6 5 3\"/><path class=\"th\" d=\"M82 30h4v10h-4\"/></svg>", "pace": "<svg viewBox=\"0 0 120 70\"><rect x=\"30\" y=\"10\" width=\"60\" height=\"50\" rx=\"3\"/><rect x=\"48\" y=\"24\" width=\"24\" height=\"22\"/><path class=\"th\" d=\"M30 20h-8M30 30h-8M30 40h-8M30 50h-8M90 20h8M90 30h8M90 40h8M90 50h8\"/><path class=\"a\" d=\"M8 66l10-0 4-10 4 18 4-14 6 6h10\"/><circle cx=\"84\" cy=\"16\" r=\"2\" class=\"a\"/></svg>", "camera": "<svg viewBox=\"0 0 120 70\"><rect x=\"8\" y=\"22\" width=\"26\" height=\"26\" rx=\"3\"/><circle cx=\"21\" cy=\"35\" r=\"7\"/><circle cx=\"21\" cy=\"35\" r=\"3\" class=\"a\"/><path class=\"th\" d=\"M34 28L100 8M34 42L100 62M100 8v54\"/><rect x=\"82\" y=\"26\" width=\"14\" height=\"14\" class=\"a\"/><path class=\"th\" d=\"M85 29h3v3h-3zM90 34h3v3h-3z\"/></svg>", "cipher": "<svg viewBox=\"0 0 120 70\"><rect x=\"6\" y=\"14\" width=\"34\" height=\"42\" rx=\"4\"/><rect x=\"80\" y=\"14\" width=\"34\" height=\"42\" rx=\"4\"/><rect x=\"12\" y=\"20\" width=\"22\" height=\"12\"/><rect x=\"86\" y=\"20\" width=\"22\" height=\"12\"/><path class=\"a\" d=\"M40 40h40\"/><circle cx=\"60\" cy=\"40\" r=\"2.5\" class=\"a\"/><circle cx=\"14\" cy=\"44\" r=\"2\"/><circle cx=\"22\" cy=\"44\" r=\"2\"/><circle cx=\"30\" cy=\"44\" r=\"2\"/><circle cx=\"88\" cy=\"44\" r=\"2\"/><circle cx=\"96\" cy=\"44\" r=\"2\"/><circle cx=\"104\" cy=\"44\" r=\"2\"/></svg>"};
 
+
+  // ---- extra figures per project ---------------------------------------------------------
+  const FIGURES = {
+    bcg: [
+      ['img/fig/ecg-board.jpg', 'The ECG board as fabricated — top layer in the Gerber viewer. Instrumentation-amplifier front end on the left, the Pico header down the right, the digital potentiometer and DAC bottom centre. 4 layers, built by JLCPCB.'],
+      ['img/fig/bcg-frontend.jpg', 'The BCG front end, v3.3. Three TLV271 stages on ±3.3 V: a bootstrapped buffer at about 332 MΩ, a 0.072–15.4 Hz pre-filter, then ×114 and an inverting ×2.1 that also shifts the output to 1.35 V for the ADC. The pencilled-in numbers are what the stages actually measured, not what they were designed for.'],
+      ['img/fig/bcg-stage-gains.jpg', 'Checking the gain stage by stage with a 2 Hz sine in. Left: 7.27 mV RMS into stage 1, 711 mV out of stage 2 — ×98 against a designed ×114. Right: the output stage at 319.8 mV RMS sitting on the 1.45 V bias, ×4.5 over the pair.'],
+    ]
+  };
 
   // ---- status + long-form write-ups ---------------------------------------------------
   const STATUS = { wearable: 'In progress', camera: 'In progress' };
@@ -59,6 +73,13 @@
       ["The goal", "This is the one I'm still working on. The idea is small and specific: turn what the camera sees into centimetres, and be able to prove the number is right."],
       ["The pipeline", "A XIAO ESP32S3 Sense streams JPEG frames to my laptop over the USB cable — no Wi-Fi — and Python with OpenCV does the vision. Print a ChArUco board, calibrate, and then ArUco markers give you X, Y and Z in centimetres, plus where one marker sits relative to another."],
       ["Results so far", "So far I've checked it against computer-generated images where I already know the right answer: positions came within about 0.5 cm at 40 to 55 cm, marker-to-marker within about 0.6 cm, and the calibration recovered a known focal length to within 0.1%. Synthetic images are the easy case. What's left is measuring how much worse a real camera, a real print and a real tape measure make it — which is exactly the part I'm doing now."]
+    ],
+    bcg: [
+      ["Two ways of seeing the same heartbeat", "An ECG measures the electrical command to contract. Ballistocardiography measures what the body does about it: each time the heart ejects blood, the whole body recoils a little, and a piezo sensor under you can feel it. I wanted both at once, on the same Pico 2, sampled in the same instant, so that one could be used to check the other."],
+      ["The hard part is the front end", "The recoil signal is tiny and very slow, which makes it awkward twice over. A piezo behaves like a capacitor, so anything less than an enormous input impedance quietly drains the low-frequency content before you ever see it. I ended up with a bootstrapped buffer that gets the input resistance up around 332 megohms, then a pre-filter from 0.072 to 15.4 Hz, then the gain in two stages for a total of about 210. The capacitors in that pre-filter have to be film, not electrolytic, because at 0.07 Hz an electrolytic's leakage is the signal."],
+      ["The ECG board", "A 4-layer board I laid out in Altium: instrumentation-amplifier front end, an SPI digital potentiometer so gain can be changed in firmware, an I2C DAC, and a charge pump to make the negative rail. The Gerbers in the repo are the package that went to JLCPCB."],
+      ["What the measurements say", "This is where it gets interesting, and not in a flattering way. Against the ECG as reference, the J-peak in the BCG lands a median of about 265 milliseconds after the R-peak, which matches the literature and tells me the circuit really is seeing the heartbeat. But reading a reliable heart rate from the BCG alone is much harder: beat detection sits near 55% sensitivity, and in the 177-second recording only 7 of 34 ten-second windows produced a usable rate at all."],
+      ["Why I am not hiding that", "The honest summary is that the hardware works and the signal is real, while the accuracy is not yet good enough to be useful. A single global threshold cannot cope with how much the amplitude drifts as a person settles, which is the main reason so many windows fail. Mattress type and sensor placement are the next things to test, and the data README lists every recording I threw away and what went wrong with it."],
     ],
     cipher: [
       ["The game", "Two boards, one wire between them, and a game of Mastermind. Each player picks a secret four-digit cipher using digits 0 to 7, then they take turns guessing, and each guess comes back with how many digits were exactly right and how many were right but in the wrong place."],
@@ -153,17 +174,26 @@
     lbN.textContent = String(li + 1).padStart(2, '0') + ' / ' + SHOTS.length;
     lb.classList.add('on'); document.body.classList.add('locked');
   }
-  function closeShot() { lb.classList.remove('on'); document.body.classList.remove('locked');
+  function closeShot() { lb.classList.remove('on'); lb.classList.remove('single'); document.body.classList.remove('locked');
     lbImg.removeAttribute('src'); lbVid.pause(); lbVid.removeAttribute('src'); li = -1; }
   $('#sheet').addEventListener('click', (e) => { const c = e.target.closest('.cell'); if (c) openShot(+c.dataset.i); });
+  document.addEventListener('click', (e) => {
+    const f = e.target.closest('.fig-open'); if (!f) return;
+    e.preventDefault(); li = -1;
+    lbVid.pause(); lbVid.removeAttribute('src'); lbVid.hidden = true;
+    lbImg.hidden = false; lbImg.src = f.dataset.src; lbImg.alt = f.dataset.cap;
+    lbCap.textContent = f.dataset.cap; lbN.textContent = 'FIGURE';
+    lb.classList.add('on'); lb.classList.add('single'); document.body.classList.add('locked');
+  });
   $('#lb-close').onclick = closeShot;
   $('#lb-prev').onclick = (e) => { e.stopPropagation(); openShot(li - 1); };
   $('#lb-next').onclick = (e) => { e.stopPropagation(); openShot(li + 1); };
   lb.addEventListener('click', (e) => { if (e.target === lb || e.target.id === 'lb-stage') closeShot(); });
   document.addEventListener('keydown', (e) => {
-    if (li < 0) return;
-    if (e.key === 'Escape') closeShot();
-    else if (e.key === 'ArrowLeft') openShot(li - 1);
+    if (!lb.classList.contains('on')) return;
+    if (e.key === 'Escape') return closeShot();
+    if (li < 0) return;                       // a single figure: no previous or next
+    if (e.key === 'ArrowLeft') openShot(li - 1);
     else if (e.key === 'ArrowRight') openShot(li + 1);
   });
 
@@ -221,6 +251,10 @@
       `<li><a href="#" data-sec="${a}"><i>${String(k + 1).padStart(2, '0')}</i>${h}</a></li>`).join('') + '</ol>';
     $('#lab-story').innerHTML = story.map(([h, t], k) =>
       `<section id="s-${k + 1}"><h2><i>${String(k + 2).padStart(2, '0')} —</i> ${h}</h2><p>${t}</p></section>`).join('');
+    const figs = FIGURES[id] || [];
+    $('#lab-figs').innerHTML = figs.map(([src, cap], k) =>
+      `<figure class="fig"><button class="fig-open" data-src="${src}" data-cap="${cap.replace(/"/g, '&quot;')}" aria-label="Enlarge figure ${k + 2}"><img src="${src}" alt="${cap.replace(/"/g, '&quot;')}" loading="lazy" decoding="async"></button>`
+      + `<figcaption><span>Fig. ${k + 2}</span>${cap}</figcaption></figure>`).join('');
     $('#lab-notice').innerHTML = '<b>What is real</b> ' + p.badge;
     const pv = PROJECTS[(i + PROJECTS.length - 1) % PROJECTS.length], nx = PROJECTS[(i + 1) % PROJECTS.length];
     $('#lab-pager').innerHTML = `<a href="#${pv.id}"><span>← Previous · ${pv.n}</span>${pv.title}</a><a href="#${nx.id}" class="nx"><span>Next · ${nx.n} →</span>${nx.title}</a>`;
