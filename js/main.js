@@ -44,6 +44,7 @@
   // ---- extra figures per project ---------------------------------------------------------
   const FIGURES = {
     bcg: [
+      ['img/fig/bcg-board.jpg', 'The breadboard the drawing above was traced from. The three TLV271s run left to right, with the 1 µF film coupling capacitor — the cream box marked 1K63 — between the first two, where Cc sits on the schematic. Every measurement on this page was taken off this board.'],
       ['img/fig/bcg-beats.jpg', 'Every beat in the 90-second window, cut out and laid on top of its own R-peak — 91 of them. The ECG traces fall on each other, which is the control. The BCG traces are a mess one at a time, but averaged they produce a clear bump inside the shaded window, which is the whole argument that the circuit is seeing the heartbeat and not noise. The dashed line is the measured median, 264 ms.', 'img/fig/bcg-beats-dark.jpg'],
       ['img/fig/bcg-hr.jpg', 'Heart rate read from the BCG alone against the ECG as reference. The band is ±5 bpm. Where the red line sits inside it the piezo is giving a usable rate; where it leaves, it is counting the wrong things. That is the accuracy problem in one picture.', 'img/fig/bcg-hr-dark.jpg'],
       ['img/fig/ecg-board.jpg', 'The ECG board as fabricated — top layer in the Gerber viewer. Instrumentation-amplifier front end on the left, the Pico header down the right, the digital potentiometer and DAC bottom centre. 4 layers, built by JLCPCB.'],
