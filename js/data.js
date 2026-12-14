@@ -15,8 +15,6 @@ window.SITE = {
         'Wrote production embedded C firmware on STM32 for autonomous warehouse robots: interrupt-driven, real-time, with reusable peripheral drivers.',
         'Brought up motor and sensor links over RS-485/Modbus RTU (Feetech servos), CAN (CubeMars AK60-6 brushless motors), UART, SPI and I²C, working from datasheets and registers.',
         'Built current-based homing and pick, push and pull motion sequences with state machines and behavior trees; tuned duty cycles from current feedback to cut wheel slip.',
-        'Wrote a WS2812 LED driver from scratch, porting FastLED behaviour onto STM32 timers, and debugged timing differences between Blue Pill and Black Pill boards.',
-        'Debugged boards with oscilloscopes, logic analyzers and STM32CubeMonitor, and wrote Python/C test sequences and reports for controller validation.',
       ] },
     { when: '2024 – Present', role: 'Embedded Systems & PCB Design Engineer', org: 'Wisconsin Robotics, Electrical Subteam', where: 'Madison, WI',
       points: [
