@@ -33,7 +33,8 @@ window.SITE = {
     { when: 'Expected May 2027', role: 'B.S. Electrical Engineering', org: 'University of Wisconsin–Madison', where: 'Madison, WI',
       points: [
         'Minors in Biology, Computer Science and Data Science.',
-        'Coursework: Embedded Systems (ECE 353), Embedded Signal Processing (ECE/BME 463), PCB & Microcontroller Design (ECE 315), Biomedical Instrumentation, VLSI Design, Computer Architecture, Operating Systems, Signal Processing, Machine Learning, Intro to Robotics (in progress).',
+        'Core coursework: Embedded Systems (ECE 353), Embedded Signal Processing (ECE/BME 463), PCB & Microcontroller Design (ECE 315), Biomedical Instrumentation.',
+        'Also VLSI design, computer architecture, operating systems, signal processing, machine learning, and Intro to Robotics (in progress).',
       ] },
   ],
 
