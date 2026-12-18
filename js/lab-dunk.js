@@ -35,7 +35,7 @@
       <div class="lab-layout">
         <div class="stage-col">
           <div class="stage" id="dk-stage" style="flex:0 0 62%">
-            <div class="stage-hint">top view</div>
+            <div class="stage-hint">top view — tag 4 is the ball stand, tag 5 the hoop</div>
             <div class="stage-tools"><button id="dk-run">pause</button><button id="dk-reset">reset</button></div>
             <canvas id="dk-cv"></canvas>
           </div>
@@ -44,7 +44,7 @@
         <aside class="side">
           <div class="tabs"><button data-t="run" class="on">Route</button><button data-t="why">Why it stops</button></div>
           <div class="pane on" data-p="run">
-            <div class="note">Find tag 4, pick the ball up, reverse, find tag 5, set it down. The robot never looks and drives at the same time: it stops, takes a fix, then drives <b>blind on odometry</b> to a point it has already chosen.</div>
+            <div class="note">Find the ball stand, pick the ball up, reverse, find the hoop, dunk it. The robot never looks and drives at the same time: it stops, takes a fix, then drives <b>blind on odometry</b> to a point it has already chosen.</div>
             <div class="kv" id="dk-kv"></div>
             <div class="btnrow" style="margin-top:12px"><button id="dk-mode">approach: STAGED</button></div>
             ${slider('wheel error (odometry drift)', 'dk-err', 0, 10, 0.5, 5, ' %')}
@@ -52,12 +52,12 @@
             <div class="log small" id="dk-log"></div>
           </div>
           <div class="pane" data-p="why"><div class="pipe">
-            <div class="stagecard"><b>Stop, then look</b><p>A moving camera gives a smeared tag, and a smeared tag gives a confidently wrong distance. Detection is switched off while the wheels turn — <code>wants_camera</code> is false unless the robot is stopped.</p></div>
+            <div class="stagecard"><b>Stop, then look</b><p>The first version tracked the ball by colour and could never stop where the arm could reach. Tags fixed the distance, but only if the picture is sharp: a moving camera gives a smeared tag, and a smeared tag gives a confidently wrong distance. Detection is switched off while the wheels turn — <code>wants_camera</code> is false unless the robot is stopped.</p></div>
             <div class="stagecard"><b>A fix is five frames</b><i>measure_frames 5</i><p>One sighting is not a measurement. Five are needed inside a 1.5 s window, all within 3 cm of their median, and only after 0.4 s of standing still so the blur has cleared.</p></div>
             <div class="stagecard"><b>Stage at 25 cm</b><i>approach_distance 0.25</i><p>Not a round number by choice. At 20 cm the camera's vertical field of view clipped the top of the tag, which sits 3.5 cm above the lens axis.</p></div>
             <div class="stagecard"><b>Turn slowly</b><i>w_max 0.5 rad/s</i><p>At 1.0 rad/s the image smeared enough to lose the tag mid-turn.</p></div>
             <div class="stagecard"><b>The last leg is always blind</b><p>A 6.1 cm tag stops being detectable at about 9–10 cm, and the robot has to finish closer than that. So the final ~22 cm runs on odometry alone. At 5% wheel error that lands about a centimetre off — close enough for the arm to take over.</p></div>
-            <div class="stagecard"><b>Try the other one</b><p>Switch to CONTINUOUS and the robot tracks the tag while driving, as it did at first. Watch where it stops: the tag dissolves at about 9 cm, there is no blind fallback, so it holds there and never reaches the 5 cm it was asked for. The arm cannot close that gap.</p></div>
+            <div class="stagecard"><b>Try the other one</b><p>Switch to CONTINUOUS and the robot tracks the tag while driving. Watch where it stops: the tag dissolves at about 9 cm, there is no blind fallback, so it holds there and never reaches the 5 cm it was asked for. The arm cannot close that gap.</p></div>
           </div></div>
         </aside>
       </div>`);
@@ -238,14 +238,14 @@
         }
       } else if (S.phase === 'dropoff') {
         if (step(P.tag5_stop)) {
-          S.mode = 'ARRIVED — arm releasing';
+          S.mode = 'ARRIVED — arm dunking';
           S.arm = Math.min(1, S.arm + dt / 1.2);
           if (S.arm >= 1 && S.carrying) {
             S.carrying = false; S.done = true;
             const c = camXY(S.R); S.ball = { x: c.x + 0.09 * Math.cos(S.R.th), y: c.y + 0.09 * Math.sin(S.R.th) };
-            log('ID 5 ARRIVED | ball released, holding position');
+            log('ID 5 ARRIVED | ball dunked — dance next');
           }
-          if (S.done) S.mode = 'ID 5 ARRIVED | ball released';
+          if (S.done) S.mode = 'ID 5 ARRIVED | ball dunked';
         }
       }
     }
