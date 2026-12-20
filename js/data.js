@@ -15,8 +15,6 @@ window.SITE = {
         'Wrote production embedded C firmware on STM32 for autonomous warehouse robots: interrupt-driven, real-time, with reusable peripheral drivers.',
         'Brought up motor and sensor links over RS-485/Modbus RTU (Feetech servos), CAN (CubeMars AK60-6 brushless motors), UART, SPI and I²C, working from datasheets and registers.',
         'Built current-based homing and pick, push and pull motion sequences with state machines and behavior trees; tuned duty cycles from current feedback to cut wheel slip.',
-        'Wrote a WS2812 LED driver from scratch, porting FastLED behaviour onto STM32 timers, and debugged timing differences between Blue Pill and Black Pill boards.',
-        'Debugged boards with oscilloscopes, logic analyzers and STM32CubeMonitor, and wrote Python/C test sequences and reports for controller validation.',
       ] },
     { when: '2024 – Present', role: 'Embedded Systems & PCB Design Engineer', org: 'Wisconsin Robotics, Electrical Subteam', where: 'Madison, WI',
       points: [
@@ -35,7 +33,8 @@ window.SITE = {
     { when: 'Expected May 2027', role: 'B.S. Electrical Engineering', org: 'University of Wisconsin–Madison', where: 'Madison, WI',
       points: [
         'Minors in Biology, Computer Science and Data Science.',
-        'Coursework: Embedded Systems (ECE 353), Embedded Signal Processing (ECE/BME 463), PCB & Microcontroller Design (ECE 315), Biomedical Instrumentation, VLSI Design, Computer Architecture, Operating Systems, Signal Processing, Machine Learning, Intro to Robotics (in progress).',
+        'Core coursework: Embedded Systems (ECE 353), Embedded Signal Processing (ECE/BME 463), PCB & Microcontroller Design (ECE 315), Biomedical Instrumentation.',
+        'Also VLSI design, computer architecture, operating systems, signal processing, machine learning, and Intro to Robotics (in progress).',
       ] },
   ],
 
